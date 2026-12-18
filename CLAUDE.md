@@ -65,7 +65,9 @@ Every machine is assumed to be missing something. See `docs/portability-design.m
 - **Every external dependency a skill names needs a row in that skill's
   `## Fallbacks` table.** `tests/test-fallbacks.sh` enforces this for the
   dependency families it knows: `superpowers:*`, `gsd-*`, `my-utils:*`,
-  `linus`, `graphify`, and the Kanban board (`kanban`/`gh`). A skill that names
+  `linus`, `graphify`, the research utilities (`subagent-orchestration`,
+  `last30days`, `research-engine-workflows`, `agent-reach`), and the Kanban board
+  (`kanban`/`gh`). A skill that names
   *itself* — an escalation exit back to its own tier — is excluded and needs no
   row. A dependency outside those names is invisible to the guard — **add the
   pattern when you add the dependency**, or it silently stops guarding.

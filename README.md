@@ -60,7 +60,8 @@ because the fix differs (`claude plugin enable` vs. install).
 `tests/test-fallbacks.sh` fails if any skill names a dependency without
 declaring a fallback for it, so this table cannot quietly drift out of date —
 for the dependency families it knows (`superpowers:*`, `gsd-*`, `my-utils:*`,
-`linus`, `graphify`, `kanban`/`gh`; a skill naming itself is excluded). Adding a
+`linus`, `graphify`, `kanban`/`gh`, `subagent-orchestration`, `last30days`,
+`research-engine-workflows`, `agent-reach`; a skill naming itself is excluded). Adding a
 dependency outside those names means adding its pattern to the guard too.
 
 ## Kanban is optional
@@ -140,6 +141,11 @@ without an approved plan and only runs executing-plans + TDD per unit.
   directory, classify the project on the greenfield/brownfield ×
   finite/long-running matrix, and audit the declared pipeline against that
   cell. Writes the canonical scaffold only on explicit consent.
+- `oss-solution-evaluation` — evaluate open-source options against an existing
+  project or proposed architecture. Bounded discovery, a separate compatibility
+  wave, evidence-labelled verification, and explicit permission gates. Invoke
+  `/my-utils:oss-solution-evaluation`; missing research tools have declared
+  fallbacks, and an explicitly required unavailable tool remains blocked.
 - `quick-summary` — one recap paragraph + a short next-steps list, nothing else.
 - `where-we-left-off` — digest of the last 10 (up to 20) Claude sessions in
   this directory from the local transcripts, so you don't page through
