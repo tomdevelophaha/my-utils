@@ -21,7 +21,7 @@ refs() {
   # dependency, which is what let jot-down-task-github pass with no table.
   # `|| true`: a skill with no dependencies is not a parse failure. Under
   # pipefail, grep's no-match exit would otherwise be read as one.
-  found="$( { grep -oE 'superpowers:[a-z-]+|/?gsd-[a-z-]+|/?my-utils:[a-z-]+|\blinus\b|\bgraphify\b|\bkanban\b|\bgh\b' <<<"$body" || true; } \
+  found="$( { grep -oE 'superpowers:[a-z-]+|/?gsd-[a-z-]+|/?my-utils:[a-z-]+|\blinus\b|\bgraphify\b|\bkanban\b|\bgh\b|\bsubagent-orchestration\b|\blast30days\b|\bresearch-engine-workflows\b|\bagent-reach\b' <<<"$body" || true; } \
     | sed 's|^/||' | sort -u )"
   # A skill that names ITSELF — "outgrows this tier → /my-utils:x" inside x — is
   # not depending on anything. Without this, the my-utils family above would
@@ -74,7 +74,8 @@ name: fixture
 # Fixture
 Execute via superpowers:executing-plans, escalate to gsd-execute-phase and
 /gsd-debug, promote to /my-utils:new-feature, review with linus, scan with
-graphify, card via kanban and gh.
+graphify, card via kanban and gh. Research uses subagent-orchestration,
+last30days, research-engine-workflows and agent-reach.
 ## Fallbacks
 | Dependency | Absent |
 |---|---|
@@ -84,7 +85,8 @@ if out="$(check "$tmp/undeclared.md")"; then
   selftest_fail "guard passed a skill with undeclared dependencies"
 fi
 for form in 'superpowers:executing-plans' 'gsd-execute-phase' 'gsd-debug' \
-            'my-utils:new-feature' linus graphify kanban gh; do
+            'my-utils:new-feature' linus graphify kanban gh \
+            subagent-orchestration last30days research-engine-workflows agent-reach; do
   grep -q -- "$form" <<<"$out" || selftest_fail "guard did not name the undeclared '$form'"
 done
 
