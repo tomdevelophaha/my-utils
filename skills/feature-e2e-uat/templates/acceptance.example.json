@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "feature": "Saved conversation rename (EXAMPLE, adapt to actual feature)",
+  "requirements": [
+    {"id": "R1", "behavior": "Renaming updates the sidebar and survives reload for the owner."},
+    {"id": "R2", "behavior": "Empty name is rejected without losing the existing title."},
+    {"id": "R3", "behavior": "Another signed-in user cannot rename the owner's conversation."}
+  ],
+  "dimensions": {
+    "primary": {"status": "required", "case_ids": ["E2E-01"]},
+    "failure_recovery": {"status": "required", "case_ids": ["E2E-02"]},
+    "state_persistence": {"status": "required", "case_ids": ["E2E-01"]},
+    "auth_isolation": {"status": "required", "case_ids": ["E2E-03"]},
+    "locale_device_accessibility": {"status": "required", "case_ids": ["E2E-01", "E2E-02"]},
+    "external_ai": {"status": "not_applicable", "reason": "Renaming does not invoke an AI provider."}
+  },
+  "cases": [
+    {
+      "id": "E2E-01", "requirement_ids": ["R1"],
+      "title": "Owner renames an existing conversation and reload preserves the title",
+      "preconditions": "Disposable signed-in user with one saved conversation; real testing storage.",
+      "steps": ["Open the conversation rename control.", "Enter a supported Unicode title and save.", "Reload and reopen the conversation."],
+      "assertions": ["Sidebar and accessible conversation name show the new title.", "Reloaded UI and owner-scoped saved metadata preserve the exact title."],
+      "lane": "real_ui", "status": "planned",
+      "variants": [{"locale": "en", "device": "desktop"}],
+      "max_provider_calls_per_variant": 0,
+      "test": {"file": "tests/conversation-rename.spec.ts", "title": "owner rename survives reload"}
+    },
+    {
+      "id": "E2E-02", "requirement_ids": ["R2"],
+      "title": "Empty rename shows validation and valid correction succeeds",
+      "preconditions": "Controlled transport and one synthetic conversation with known original title.",
+      "steps": ["Open rename and submit an empty title.", "Enter a valid title and submit."],
+      "assertions": ["Validation is visible and the original title remains unchanged after invalid submission.", "Valid correction updates the visible title without duplicate requests."],
+      "lane": "deterministic", "status": "planned",
+      "variants": [{"locale": "en", "device": "desktop"}],
+      "max_provider_calls_per_variant": 0,
+      "test": {"file": "tests/conversation-rename-ui.spec.ts", "title": "empty rename can be corrected"}
+    },
+    {
+      "id": "E2E-03", "requirement_ids": ["R3"],
+      "title": "A different signed-in user cannot rename the owner's conversation",
+      "preconditions": "Two disposable signed-in users; a saved conversation owned only by user A.",
+      "steps": ["Open or request user A's conversation as user B.", "Attempt the rename as user B.", "Reopen the original conversation as user A."],
+      "assertions": ["User B cannot access the rename control or receives an owner-scoped refusal without disclosure.", "User A's original title and saved metadata remain unchanged."],
+      "lane": "real_ui", "status": "planned",
+      "variants": [{"locale": "en", "device": "desktop"}],
+      "max_provider_calls_per_variant": 0,
+      "test": {"file": "tests/conversation-rename.spec.ts", "title": "different owner rename is refused"}
+    }
+  ]
+}

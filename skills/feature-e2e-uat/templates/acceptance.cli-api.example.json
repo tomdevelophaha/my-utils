@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "feature": "Configuration export through CLI and API (EXAMPLE, not execution evidence)",
+  "requirements": [
+    {"id": "R1", "behavior": "CLI exports the saved configuration as a valid UTF-8 JSON file."},
+    {"id": "R2", "behavior": "Invalid output location is actionable and does not mutate configuration."},
+    {"id": "R3", "behavior": "API export matches stored configuration without changing it."}
+  ],
+  "dimensions": {
+    "primary": {"status": "required", "case_ids": ["CLI-01", "API-01"]},
+    "failure_recovery": {"status": "required", "case_ids": ["CLI-02"]},
+    "state_persistence": {"status": "required", "case_ids": ["CLI-01", "CLI-02", "API-01"]},
+    "auth_isolation": {"status": "not_applicable", "reason": "Example is local single-user configuration only; add authenticated ownership cases if the actual product exposes multiple users."},
+    "locale_device_accessibility": {"status": "not_applicable", "reason": "No GUI or translated behavior in this example; Unicode output is asserted in the primary CLI case."},
+    "external_ai": {"status": "not_applicable", "reason": "Local file/config service, no provider calls or external writes."}
+  },
+  "cases": [
+    {
+      "id": "CLI-01", "requirement_ids": ["R1"],
+      "title": "CLI export preserves saved configuration and Unicode",
+      "preconditions": "Disposable config directory containing known Unicode values; installed project CLI.",
+      "steps": ["Invoke the real export command with a temp output path.", "Read the output JSON and original config."],
+      "assertions": ["Exit code is zero and output is parseable UTF-8 JSON with exact expected keys/values.", "Original configuration bytes remain unchanged."],
+      "lane": "real", "surface": "cli", "status": "planned",
+      "test": {"file": "tests/test_config_export.py", "title": "test_cli_export_preserves_values"}
+    },
+    {
+      "id": "CLI-02", "requirement_ids": ["R2"],
+      "title": "Invalid export path fails cleanly and a valid path recovers",
+      "preconditions": "Same disposable configuration; a directory supplied where an output file is expected.",
+      "steps": ["Invoke export to the invalid destination.", "Repeat deliberately with a valid temp output file."],
+      "assertions": ["Invalid destination gives nonzero exit plus actionable stderr, without corrupting existing state.", "Valid destination then succeeds and produces the expected JSON."],
+      "lane": "real", "surface": "cli", "status": "planned",
+      "test": {"file": "tests/test_config_export.py", "title": "test_cli_bad_path_can_be_corrected"}
+    },
+    {
+      "id": "API-01", "requirement_ids": ["R3"],
+      "title": "Real local API exports exact stored values without mutation",
+      "preconditions": "Local test server using disposable configuration storage; no response mocks.",
+      "steps": ["Call the actual export endpoint.", "Parse response and reread local stored configuration."],
+      "assertions": ["Response schema and values match the saved config, not merely HTTP200.", "Stored state remains unchanged."],
+      "lane": "real", "surface": "api", "status": "planned",
+      "test": {"file": "tests/test_config_export.py", "title": "test_api_export_matches_store"}
+    }
+  ]
+}

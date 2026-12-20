@@ -146,6 +146,13 @@ without an approved plan and only runs executing-plans + TDD per unit.
   wave, evidence-labelled verification, and explicit permission gates. Invoke
   `/my-utils:oss-solution-evaluation`; missing research tools have declared
   fallbacks, and an explicitly required unavailable tool remains blocked.
+- `feature-e2e-uat` — generate requirement-linked E2E/UAT cases and runnable tests
+  during feature work, reuse the existing harness, and report deterministic
+  versus real acceptance separately. Invoke `/my-utils:feature-e2e-uat`.
+  Framework/agent-neutral workflow for web, API, CLI, native and library surfaces;
+  [project-rule integration](skills/feature-e2e-uat/references/agent-integration.md)
+  requests automatic use without changing the work tiers. Paid/shared-data runs
+  remain explicitly gated; Markdown/JSON only, no validator runtime required.
 - `quick-summary` — one recap paragraph + a short next-steps list, nothing else.
 - `where-we-left-off` — digest of the last 10 (up to 20) Claude sessions in
   this directory from the local transcripts, so you don't page through

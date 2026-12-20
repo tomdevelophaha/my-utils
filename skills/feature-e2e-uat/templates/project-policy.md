@@ -1,0 +1,5 @@
+## Feature acceptance tests by default
+
+For each new feature or observable behavior change, read `.agents/skills/feature-e2e-uat/SKILL.md` during the existing feature plan. Generate requirement-linked acceptance cases and repository-grounded runnable tests alongside implementation; reuse the current harness and update only impacted cases on iteration. Choose web, API, CLI, native or public-library entry points as appropriate. Run safe deterministic regressions and report real acceptance separately as passed, failed, blocked or untested. Test generation does not authorize paid providers, shared-data mutations, deployment or production actions; preserve explicit scope/budget/release gates. For docs/internal changes without observable behavior, explain why E2E is not applicable. Do not mark a feature accepted using mock results in place of required real UAT.
+
+<!-- Integration note: merge this section into the active project instructions. If the skill was placed elsewhere, update its relative path. Preserve all existing rules. -->
